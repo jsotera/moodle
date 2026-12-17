@@ -1,0 +1,241 @@
+<div class="container mt-4 p-4"
+  style="padding-top: 0 !important; margin-top: 0 !important;">
+  <div class="card shadow p-4">
+    <h2 class="text-primary mb-3"><i class="fas fa-rocket"></i> Minería espacial · Comprende, decide y mejora</h2>
+    <p class="lead">El juego ya funciona. Tu reto es comprender cómo colaboran sus objetos y programar la lógica que decide qué hacer en cada ronda para entregar la mayor cantidad posible de mineral.</p>
+
+    <div class="mb-4">
+      <h4 class="text-primary mb-3"><i class="fas fa-bullseye"></i> Objetivo y forma de trabajo</h4>
+      <p>Actividad por parejas de unas tres horas. <strong>Lo más importante es entender cómo funciona la aplicación antes de automatizarla.</strong> Empieza jugando manualmente, observa los cambios de estado y analiza las clases. Después implementa una primera decisión sencilla y mejora sus resultados mediante pruebas y comparación.</p>
+      <p>Recibes un único proyecto del alumnado, <code>MineriaEspacial</code>, con el juego completo, consola con colores, catálogo de universos, modelos y motor. Hay diez clases iguales, <code>Simulador1</code> a <code>Simulador10</code>, una por pareja. Cada pareja completa <strong>un TODO</strong> en <code>elegirAccion()</code> de su clase; <code>SimuladorN</code> representa aquí el simulador asignado a vuestra pareja. Puedes crear todos los métodos privados que necesites para organizar tu lógica.</p>
+      <p><a class="btn btn-primary" href="https://github.com/jsotera/prom-26-27-ut4-mineria-espacial">Repositorio del proyecto del alumnado</a></p>
+      <p>Se utiliza JDK 25 y el paquete base <code>edu.masanz.da.ut4.mineria</code>. No hay interfaces Java que tengas que implementar. El código del juego se entrega funcionando y se mantiene como referencia común para todas las parejas.</p>
+    </div>
+
+    <div class="mb-4" id="git-parejas">
+      <h4 class="text-primary mb-3"><i class="fas fa-code-branch"></i> Preparación con Git: una rama y una clase por pareja</h4>
+      <p>Trabajaréis diez parejas, con un ordenador por pareja. Usad vuestra rama y modificad únicamente vuestro archivo <code>src/main/java/edu/masanz/da/ut4/mineria/simulacion/SimuladorN.java</code>. Todas las clases están creadas desde el principio. Sustituid N por vuestro número:</p>
+      <div class="table-responsive"><table class="table table-bordered align-middle">
+        <thead><tr><th>Pareja</th><th>Rama</th><th>Clase que desarrolla</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><code>pareja1</code></td><td><code>Simulador1.java</code></td></tr>
+          <tr><td>2</td><td><code>pareja2</code></td><td><code>Simulador2.java</code></td></tr>
+          <tr><td>3</td><td><code>pareja3</code></td><td><code>Simulador3.java</code></td></tr>
+          <tr><td>4</td><td><code>pareja4</code></td><td><code>Simulador4.java</code></td></tr>
+          <tr><td>5</td><td><code>pareja5</code></td><td><code>Simulador5.java</code></td></tr>
+          <tr><td>6</td><td><code>pareja6</code></td><td><code>Simulador6.java</code></td></tr>
+          <tr><td>7</td><td><code>pareja7</code></td><td><code>Simulador7.java</code></td></tr>
+          <tr><td>8</td><td><code>pareja8</code></td><td><code>Simulador8.java</code></td></tr>
+          <tr><td>9</td><td><code>pareja9</code></td><td><code>Simulador9.java</code></td></tr>
+          <tr><td>10</td><td><code>pareja10</code></td><td><code>Simulador10.java</code></td></tr>
+        </tbody>
+      </table></div>
+      <p>Necesitáis Git instalado, una cuenta de GitHub y permiso de escritura en el repositorio, que os facilitará el profesorado. GitHub puede pedir que iniciéis sesión al subir cambios. Los comandos se escriben en la terminal, uno por uno. Los siguientes ejemplos son de la <strong>pareja 1</strong>: cada pareja debe cambiar <code>pareja1</code> y <code>Simulador1.java</code> por los suyos.</p>
+      <h5>1. Clonar el proyecto y entrar en vuestra rama</h5>
+      <p>Hacedlo una sola vez en el ordenador de la pareja. Estos comandos descargan el proyecto, entran en su carpeta y seleccionan la rama de la pareja 1:</p>
+      <pre><code>git clone https://github.com/jsotera/prom-26-27-ut4-mineria-espacial.git
+cd prom-26-27-ut4-mineria-espacial
+git switch --track origin/pareja1</code></pre>
+      <p>Abrid esa carpeta en IntelliJ con JDK 25. La rama queda vinculada a <code>origin/pareja1</code>, por lo que después podréis subir cambios escribiendo solo <code>git push</code>.</p>
+      <h5>2. Primer commit: presentar a la pareja</h5>
+      <p>Abrid vuestra clase, por ejemplo <code>Simulador1.java</code>, y añadid dentro de la clase un comentario con vuestros nombres:</p>
+      <pre><code>// somos Javi y Aitor</code></pre>
+      <p>Guardad el archivo y ejecutad estos comandos desde la carpeta del proyecto. El primero prepara los cambios, el segundo guarda una versión local y el tercero la sube a vuestra rama de GitHub:</p>
+      <pre><code>git add .
+git commit -m "Presentacion de la pareja 1"
+git push origin pareja1</code></pre>
+      <h5>3. Siguientes avances</h5>
+      <p>Después de programar, guardar y probar una mejora, repetid este proceso. Cambiad el mensaje para describir lo que habéis hecho:</p>
+      <pre><code>git add .
+git commit -m "Mejoramos la seleccion de acciones"
+git push</code></pre>
+      <p><code>git add .</code> incluye todos los cambios de la carpeta. Por eso, <strong>modificad únicamente vuestro SimuladorN.java</strong>: los nombres de la pareja, la decisión, sus auxiliares y las pruebas de vuestro método main. Conservad las otras clases y <code>Conf</code> tal como se entregan. Cada pareja trabaja en su rama; el profesorado reunirá las estrategias en una rama de integración distinta de <code>main</code>.</p>
+      <p>Si Git pide configurar el autor, iniciar sesión o muestra un error al subir, pedid ayuda al profesor. Si no habéis cambiado nada desde el último commit, no hay una versión nueva que guardar.</p>
+    </div>
+
+    <div class="mb-4">
+      <h4 class="text-primary mb-3"><i class="fas fa-terminal"></i> 1. Juega primero en modo manual</h4>
+      <p>La configuración de arranque está escrita en <code>Conf</code>. Main la utiliza directamente:</p>
+      <pre><code>public static final String NOMBRE_NAVE = "Tripulación";
+public static final String UNIVERSO_PREDETERMINADO = "dimi-8450";
+public static final int CAPACIDAD_BODEGA = 20;
+public static final int TURNOS = 40;</code></pre>
+      <p>Ejecuta <code>app.Main.main</code> en IntelliJ. Empiezas en BASE, con 100 de energía, una bodega vacía de capacidad 20 y un presupuesto global de 40 rondas. Todas las opciones se introducen mediante números:</p>
+      <pre><code>CONEXIONES
+  1. Sin conexión
+  2. A-WZCTK
+  3. A-A6RLN
+  4. Sin conexión
+ACCIONES
+  5. Extraer mineral
+  6. Repostar energía
+  7. Regresar un salto hacia BASE
+  8. Mostrar opciones
+  0. Finalizar la partida</code></pre>
+      <p>Los destinos de 1–4 dependen del asteroide actual. Prueba conexiones existentes y vacías, extracciones repetidas, intentos en un asteroide vacío, repostajes y varias salidas desde BASE. Observa los mensajes y las cantidades antes y después de cada operación.</p>
+      <p>Este menú corresponde al universo dimi-8450. Como prueba manual, introduce <code>2 → 5 → 5 → 5 → 7 → 0</code>. La tabla muestra <strong>un resultado posible</strong> si las dos primeras extracciones dan 8 y 4. Las cantidades pueden cambiar al repetir la partida; los ejemplos se presentan sin códigos ANSI:</p>
+      <div class="table-responsive"><table class="table table-bordered align-middle">
+        <thead><tr><th>Ronda</th><th>Opción</th><th>Ubicación</th><th>Energía</th><th>Carga</th><th>Mineral del nodo</th><th>Entregado</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>Inicio.</td><td>BASE</td><td>100</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>1</td><td>2: viajar.</td><td>A-WZCTK</td><td>95</td><td>0</td><td>12</td><td>0</td></tr>
+          <tr><td>2</td><td>5: extraer 8.</td><td>A-WZCTK</td><td>90</td><td>8</td><td>4</td><td>0</td></tr>
+          <tr><td>3</td><td>5: extraer 4.</td><td>A-WZCTK</td><td>85</td><td>12</td><td>0</td><td>0</td></tr>
+          <tr><td>4</td><td>5: extraer 0.</td><td>A-WZCTK</td><td>80</td><td>12</td><td>0</td><td>0</td></tr>
+          <tr><td>5</td><td>7: regresar un salto.</td><td>BASE</td><td>100</td><td>0</td><td>0</td><td>12</td></tr>
+        </tbody>
+      </table></div>
+      <p>Prueba también <code>2 → 1 → 7 → 7 → 0</code>: viajas a A-WZCTK y A-EWYK5, y necesitas elegir 7 dos veces para regresar. <strong>La opción 7 deshace exactamente un salto y consume una ronda</strong>, igual en modo manual y automático. Puedes tomar una decisión distinta entre dos pasos de regreso.</p>
+      <p>La energía aparece en verde, la bodega en magenta, los errores en rojo y las conexiones en cian. Intro o una entrada desconocida muestran un aviso y todas las opciones sin consumir ronda. Una opción de partida que se rechaza, como intentar viajar por una conexión vacía, sí consume una ronda.</p>
+    </div>
+
+    <div class="mb-4">
+      <h4 class="text-primary mb-3"><i class="fas fa-book-open"></i> 2. Analiza las clases y sus relaciones</h4>
+      <p>Lee el código y los contratos Javadoc. Sigue una acción desde Main hasta el motor y comprueba qué objetos se consultan o cambian. Identifica qué estado pertenece a cada uno:</p>
+      <div class="table-responsive"><table class="table table-striped align-middle">
+        <thead><tr><th>Clase</th><th>Responsabilidad</th></tr></thead>
+        <tbody>
+          <tr><td><code>SimuladorN</code></td><td>Crear una partida automática, conservar la nave y elegir una opción por ronda.</td></tr>
+          <tr><td><code>MotorExpedicion</code></td><td>Validar y ejecutar la opción elegida, contar rondas, detectar el final y mostrar resultados.</td></tr>
+          <tr><td><code>Nave</code></td><td>Coordinar ubicación, ruta de regreso, batería, bodega y mineral entregado.</td></tr>
+          <tr><td><code>Bateria</code></td><td>Conservar y limitar la energía disponible.</td></tr>
+          <tr><td><code>Bodega</code></td><td>Conservar y limitar la carga de mineral.</td></tr>
+          <tr><td><code>Asteroide</code></td><td>Conservar hasta cuatro conexiones, reservas y el intervalo de extracción.</td></tr>
+          <tr><td><code>Espacio</code> / <code>GeneradorEspacio</code></td><td>Cargar un universo por ID, crear objetos nuevos y describir su base, tamaño y profundidad.</td></tr>
+          <tr><td><code>Main</code> / <code>GUI</code> / <code>Conf</code></td><td>Arranque, entrada/salida de consola y constantes de la edición.</td></tr>
+        </tbody>
+      </table></div>
+      <p>El diagrama muestra las ocho clases principales tomando <code>Simulador1</code> como representante: los diez simuladores tienen inicialmente los mismos atributos y métodos. Se omiten los auxiliares de presentación para facilitar la lectura.</p>
+      <figure class="uml-figure"><img src="https://jsotera.github.io/moodle/actividades/prom/ut04/mineria-espacial/diagrama-clases.svg" alt="Diagrama de las clases principales de Minería espacial, con atributos y métodos, sin paquetes." style="max-width: 100%; height: auto;"></figure>
+      <p>Observa que SimuladorN y MotorExpedicion trabajan con <strong>la misma nave</strong>, y que distintos enlaces pueden conducir al mismo objeto Asteroide. La reserva que consumas permanece reducida al volver por otro camino.</p>
+    </div>
+
+    <div class="mb-4">
+      <h4 class="text-primary mb-3"><i class="fas fa-list-check"></i> Reglas que debes comprender</h4>
+      <ul>
+        <li>Cada salto por una conexión 1–4 cuesta 5 de energía y una ronda. Los números son locales: el enlace de vuelta puede tener otro número.</li>
+        <li>Cada intento de extracción fuera de BASE cuesta 5 de energía y una ronda, incluso si el asteroide está vacío. El mineral se guarda solo si cabe completo.</li>
+        <li>La cantidad extraída se descuenta de la reserva aunque se pierda por falta de espacio. Puedes extraer varias veces mientras quede mineral.</li>
+        <li>El intervalo efectivo se adapta a la reserva. Con rango 3..7 y reserva 12 se admite 3..7; si quedan 5, 3..5; si quedan 2, 1..2. En un nodo vacío se obtiene cero.</li>
+        <li>Repostar consume una ronda y solo toma el combustible que cabe en la batería. El resto permanece en el asteroide. Ninguna reserva supera 20.</li>
+        <li>La opción 7 deshace un salto del historial. Cada carácter del String ruta guarda el enlace local que permite deshacer un salto; la ruta no calcula caminos más cortos.</li>
+        <li>Cualquier llegada a BASE entrega toda la carga, llena la batería y borra la ruta. El presupuesto de rondas continúa entre las distintas salidas y los recursos de los asteroides no reaparecen.</li>
+        <li>El resultado del juego es el mineral entregado. La carga que quede a bordo al terminar no puntúa.</li>
+        <li>La partida termina con 0, al agotar las rondas o al quedar fuera de BASE sin energía para saltar y sin combustible local.</li>
+        <li>En la simulación, una opción desconocida o el 8 consume una ronda y muestra un error. El 8 se reserva a la consulta de opciones del modo manual.</li>
+      </ul>
+      <p>Los mapas se cargan desde archivos del catálogo. Cada ID conserva las mismas conexiones, nombres de asteroides, reservas iniciales, intervalos y combustible. Cada partida crea objetos nuevos; lo consumido en una partida no modifica el archivo ni otra partida.</p>
+      <p><strong>El ID no fija los resultados de extracción.</strong> Cada asteroide tiene una fuente de azar nueva: al repetir un universo, la primera extracción puede dar cantidades diferentes. También puede repetirse una cantidad por casualidad. Si el intervalo efectivo solo contiene un valor, ese resultado es obligatorio.</p>
+    </div>
+
+    <div class="mb-4">
+      <h4 class="text-primary mb-3"><i class="fas fa-globe"></i> Universos y capacidad de carga</h4>
+      <p>El catálogo incluye <strong>100 universos guardados, 20 de cada tamaño</strong>. El número de asteroides no incluye BASE. La profundidad indica el mínimo de saltos desde BASE hasta el asteroide más lejano:</p>
+      <div class="table-responsive"><table class="table table-bordered align-middle">
+        <thead><tr><th>Categoría</th><th>Asteroides</th><th>ID de ejemplo</th><th>Qué permite probar</th></tr></thead>
+        <tbody>
+          <tr><td>Mini</td><td>2–4</td><td>dimi-8990 y dimi-8450</td><td>Se pueden visitar completos y regresar con una planificación sencilla.</td></tr>
+          <tr><td>Pequeño</td><td>6–12</td><td>peque-1449</td><td>Varias salidas, reservas agotadas y selección de caminos.</td></tr>
+          <tr><td>Mediano</td><td>25–60</td><td>medio-6230</td><td>Decidir cuánto explorar y cuánto dedicar a recoger y entregar.</td></tr>
+          <tr><td>Grande</td><td>150–300</td><td>grande-5040</td><td>No se pueden visitar todos sus asteroides en 100 rondas; tienen profundidad de al menos 110 saltos.</td></tr>
+          <tr><td>Profundo</td><td>500–800</td><td>gigante-9296</td><td>Rutas muy largas y un espacio que supera ampliamente el presupuesto de 100 rondas.</td></tr>
+        </tbody>
+      </table></div>
+      <p>El prefijo del ID indica su tamaño: <code>dimi-</code>, <code>peque-</code>, <code>medio-</code>, <code>grande-</code> o <code>gigante-</code>. Después lleva cuatro cifras elegidas al azar; esas cifras no indican distancia ni dificultad. Puedes consultar todos los ID, tamaños y profundidades con <code>System.out.println(GeneradorEspacio.listarUniversos());</code>. Usa un ID del catálogo: un ID que no existe muestra un aviso. Los nombres, como <code>A-WZCTK</code>, identifican objetos; no indican el orden de visita ni la distancia.</p>
+      <p>Puedes cargar un universo concreto o pedir una elección aleatoria. Todos estos métodos de <code>GeneradorEspacio</code> devuelven un <code>Espacio</code> con objetos nuevos:</p>
+      <pre><code>GeneradorEspacio.cargar("dimi-8450"); // ID concreto.
+GeneradorEspacio.cargarDiminuto();   // Uno de los 20 diminutos, al azar.
+GeneradorEspacio.cargarPequeno();    // Uno de los 20 pequeños, al azar.
+GeneradorEspacio.cargarMediano();    // Uno de los 20 medianos, al azar.
+GeneradorEspacio.cargarGrande();     // Uno de los 20 grandes, al azar.
+GeneradorEspacio.cargarGigante();    // Uno de los 20 gigantes, al azar.
+GeneradorEspacio.cargarAleatorio();  // Uno de los 100 universos, al azar.</code></pre>
+      <p>El espacio devuelve el ID concreto elegido mediante <code>getIdUniverso()</code>. La elección aleatoria se hace entre los mapas guardados, con la misma probabilidad para cada candidato, y puede repetir un universo. Después puedes cargar ese ID para recuperar su mismo mapa y recursos iniciales.</p>
+      <p>El valor de <code>Conf.UNIVERSO_PREDETERMINADO</code> fija el universo inicial común. Para vuestras pruebas, podéis pasar al método <code>resolver</code> de vuestro simulador un ID concreto o los selectores <code>"dimi-random"</code>, <code>"peque-random"</code>, <code>"medio-random"</code>, <code>"grande-random"</code>, <code>"gigante-random"</code> o <code>"random"</code>. Por ejemplo, esta llamada desde vuestro simulador elige un diminuto al azar y permite cargar 30 unidades:</p>
+      <pre><code>new Simulador1("Pareja 1", 30).resolver("dimi-random", 40);</code></pre>
+      <p><code>GeneradorEspacio.generar(String)</code> admite tanto un ID concreto como esos selectores. <code>SimuladorN.resolver</code> utiliza ese método: <code>simulador.resolver("dimi-random", 40)</code> inicia una partida en un diminuto elegido al azar. El motor muestra el ID concreto al comenzar. Se elige una sola vez por partida, antes de la primera ronda; no se cambia de mapa entre decisiones. La elección del mapa y el sorteo de cada extracción son independientes.</p>
+      <p>La capacidad inicial común es <code>Conf.CAPACIDAD_BODEGA</code>. Para comparar capacidades, pasad al constructor de vuestro simulador valores como 20, 30 o 50. El valor predeterminado es 20. Tu lógica debe consultar su capacidad y espacio disponible, sin dar por hecho que siempre caben 20 unidades. Los costes de las acciones se mantienen.</p>
+      <p>Los CSV se incluyen en <code>src/main/resources/universos</code>. La carga de archivos ya está implementada; tu trabajo sigue siendo elegir una acción cada vez.</p>
+    </div>
+
+    <div class="mb-4">
+      <h4 class="text-primary mb-3"><i class="fas fa-gears"></i> 3. Entiende el método resolver que se proporciona</h4>
+      <p><code>SimuladorN</code> conserva los atributos <code>nave</code> y <code>motor</code>. Su método público <code>resolver(String idUniverso, int maxRondas)</code> acepta un ID concreto o selector aleatorio y ya construye la partida, mantiene el ciclo, ejecuta las decisiones y devuelve la nave final:</p>
+      <pre><code>public Nave resolver(String idUniverso, int maxRondas) {
+    if (maxRondas &lt; 0) throw new IllegalArgumentException(&quot;El límite de rondas no puede ser negativo.&quot;);
+    Espacio espacio = GeneradorEspacio.generar(idUniverso);
+    GUI.mostrarMensaje(espacio.toString());
+    nave = new Nave(nombre, new Bateria(Conf.CAPACIDAD_ENERGIA),
+            new Bodega(capacidadBodega), espacio.getBase());
+    motor = new MotorExpedicion(nave, maxRondas);
+    while (motor.puedeContinuar()) {
+        motor.mostrarEstado();
+        int opcion = elegirAccion();
+        motor.ejecutarAccion(opcion);
+    }
+    motor.mostrarResultado();
+    return nave;
+}</code></pre>
+      <p>El constructor <code>SimuladorN(String nombre, int capacidadBodega)</code> permite configurar la carga; los constructores sin capacidad usan el valor predeterminado. Cada llamada reconstruye espacio, nave y motor. Un límite de cero rondas devuelve la nave inicial sin pedir decisiones; un límite negativo se rechaza. Si añades memoria propia a tu clase, gestiona también su inicio en cada partida.</p>
+      <p>No tienes que reescribir este ciclo ni reproducir las validaciones del juego. En cada iteración se invoca <code>elegirAccion()</code> una vez y el motor ejecuta su resultado.</p>
+    </div>
+
+    <div class="mb-4">
+      <h4 class="text-primary mb-3"><i class="fas fa-brain"></i> 4. Implementa la toma de decisiones</h4>
+      <p>Completa <code>private int elegirAccion()</code>. Puedes añadir los métodos privados y los atributos de memoria que necesites para organizar tus decisiones. El método devuelve un número y el motor realiza la acción correspondiente:</p>
+      <div class="table-responsive"><table class="table table-bordered align-middle">
+        <thead><tr><th>Resultado devuelto</th><th>Acción ejecutada por el motor</th></tr></thead>
+        <tbody>
+          <tr><td>1–4</td><td>Viajar por esa conexión del asteroide actual.</td></tr>
+          <tr><td>5</td><td>Intentar extraer mineral.</td></tr>
+          <tr><td>6</td><td>Intentar repostar energía.</td></tr>
+          <tr><td>7</td><td>Deshacer un único salto del historial de regreso.</td></tr>
+          <tr><td>0</td><td>Finalizar la simulación sin consumir otra ronda.</td></tr>
+        </tbody>
+      </table></div>
+      <article class="todo mb-4" id="todo-01">
+        <h5>TODO 01 · <code>SimuladorN.elegirAccion()</code></h5>
+        <pre><code>TODO 01: Elegir una acción numérica a partir del estado de la nave y las rondas restantes, consultando los objetos sin modificarlos ni ejecutar acciones; se pueden crear los métodos privados necesarios.</code></pre>
+      </article>
+      <p>Dentro de elegirAccion y de sus auxiliares, utiliza <strong>getters y consultas que no cambian el estado</strong>, como <code>estaEnBase()</code>. No llames a operaciones que modifiquen la nave, batería, bodega o asteroides, ni a <code>motor.ejecutarAccion</code>. Tu método solo elige; el ciclo proporcionado ejecuta.</p>
+      <div class="table-responsive"><table class="table table-striped align-middle">
+        <thead><tr><th>Consulta disponible</th><th>Qué información aporta</th></tr></thead>
+        <tbody>
+          <tr><td><code>nave.getBateria().getEnergia()</code></td><td>Energía disponible.</td></tr>
+          <tr><td><code>nave.getBateria().getEspacioDisponible()</code></td><td>Energía que podría admitir una recarga.</td></tr>
+          <tr><td><code>nave.getBodega().getCapacidad()</code></td><td>Capacidad real configurada para esta partida.</td></tr>
+          <tr><td><code>nave.getBodega().getEspacioDisponible()</code></td><td>Mineral que todavía cabe.</td></tr>
+          <tr><td><code>nave.getActual().getTotalMineral()</code></td><td>Reserva del asteroide actual.</td></tr>
+          <tr><td><code>nave.getActual().getMinimoExtraccion()</code> / <code>getMaximoExtraccion()</code></td><td>Intervalo efectivo del siguiente intento.</td></tr>
+          <tr><td><code>nave.getActual().getCombustible()</code></td><td>Combustible que queda en el nodo.</td></tr>
+          <tr><td><code>nave.getActual().getConexion(opcion)</code></td><td>Objeto vecino o null.</td></tr>
+          <tr><td><code>nave.getCosteRegreso()</code> / <code>nave.getRuta().length()</code></td><td>Energía y saltos del historial completo.</td></tr>
+          <tr><td><code>motor.getRondasRestantes()</code></td><td>Presupuesto que queda.</td></tr>
+          <tr><td><code>nave.estaEnBase()</code></td><td>Si la nave ha llegado a su base.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="mb-4">
+      <h4 class="text-primary mb-3"><i class="fas fa-flask"></i> 5. Prueba, compara y mejora</h4>
+      <p>Empieza por una lógica que puedas explicar. Para probar vuestra estrategia automática, ejecutad el método <code>main</code> de vuestra clase <code>SimuladorN</code> con el triángulo verde de IntelliJ: por ejemplo, <code>Simulador1.main</code> para la pareja 1. Para jugar por teclado, ejecutad <code>app.Main.main</code>. El 0 provisional hace que el modo automático termine de inmediato hasta que implementes otra elección.</p>
+      <p>Prueba universos de varios tamaños, límites de rondas y capacidades desde el método <code>main</code> de vuestro simulador: cambia los parámetros al construirlo y al llamar a <code>resolver</code>, sin modificar <code>Conf</code>. Por ejemplo, para la pareja 1:</p>
+      <pre><code>Simulador1 simulador = new Simulador1("EquipoAzul", 30);
+Nave resultado = simulador.resolver("dimi-8450", 40);</code></pre>
+      <p>Analiza <code>resultado.getEntregado()</code>, <code>resultado.getBodega().getCarga()</code>, <code>resultado.getBateria().getEnergia()</code> y <code>resultado.estaEnBase()</code>. <code>simulador.getRondasUtilizadas()</code> conserva el número de rondas empleadas.</p>
+      <p>Registra cada modificación y compara versiones con los mismos ID, capacidades y límites. Repite cada combinación varias veces: el mapa inicial será el mismo, pero las extracciones variarán. Compara la media y el rango de resultados, además de si vuelve con carga, desperdicia intentos o termina a mitad de camino. Una sola partida afortunada no demuestra una mejora. Explica las razones de tus cambios.</p>
+      <div class="table-responsive"><table class="table table-bordered align-middle">
+        <thead><tr><th>Versión</th><th>Universo / capacidad</th><th>Rondas máximas / usadas</th><th>Mineral entregado</th><th>Carga pendiente</th><th>¿En BASE?</th></tr></thead>
+        <tbody><tr><td>Tu primera propuesta.</td><td>dimi-8450 / 30</td><td>40 / …</td><td>…</td><td>…</td><td>…</td></tr><tr><td>Tu mejora.</td><td>dimi-8450 / 30</td><td>40 / …</td><td>…</td><td>…</td><td>…</td></tr></tbody>
+      </table></div>
+    </div>
+
+    <div class="mb-4">
+      <h4 class="text-primary mb-3"><i class="fas fa-people-group"></i> Organización y entrega</h4>
+      <p>Una persona programa y la otra revisa, propone pruebas y observa el resultado. <strong>Cambiad los papeles cada cinco minutos</strong>, usando el mismo ordenador. Explicad en cada relevo qué habéis cambiado y qué queréis probar a continuación. Haced commits y pushes cuando tengáis avances coherentes y comprobados.</p>
+      <p>Una distribución orientativa de la sesión es: 25 minutos de juego manual, 30 de análisis de clases, 35 para una primera elección automática, 55 para mejorarla, 20 para comparar universos y capacidades y 15 para explicar resultados.</p>
+      <p>Publicad los avances de vuestro <code>SimuladorN.java</code> en vuestra rama mediante commit y push, y conservad un registro breve de pruebas y mejoras. Conserva el resto de las clases proporcionadas. Debes poder explicar qué información consultas y por qué eliges cada acción.</p>
+      <p>El mineral entregado es el resultado de la partida; no equivale por sí solo a una nota. En esta actividad importan la comprensión del funcionamiento, el razonamiento y la mejora de tu lógica mediante pruebas.</p>
+    </div>
+  </div>
+</div>

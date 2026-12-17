@@ -1,0 +1,170 @@
+@startuml
+!pragma layout smetana
+title Minería espacial · Clases principales
+top to bottom direction
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam classAttributeIconSize 0
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 13
+skinparam classBackgroundColor #F3F7FA
+skinparam classBorderColor #376177
+skinparam ArrowColor #547080
+hide empty members
+
+class Simulador1 {
+  - nombre : String
+  - capacidadBodega : int
+  - nave : Nave
+  - motor : MotorExpedicion
+  --
+  + {static} main(args : String[]) : void
+  + Simulador1()
+  + Simulador1(nombre : String)
+  + Simulador1(nombre : String, capacidadBodega : int)
+  + getCapacidadBodega() : int
+  + resolver(idUniverso : String, maxRondas : int) : Nave
+  + getRondasUtilizadas() : int
+  + getRondasRestantes() : int
+  - elegirAccion() : int
+}
+
+class MotorExpedicion {
+  - nave : Nave
+  - limite : int
+  - rondas : int
+  - finalizada : boolean
+  --
+  + MotorExpedicion(nave : Nave, maxRondas : int)
+  + puedeContinuar() : boolean
+  + getRondasUtilizadas() : int
+  + getRondasRestantes() : int
+  + ejecutarAccion(opcion : int) : void
+  + ejecutarManual() : Nave
+  + mostrarResultado() : void
+  + mostrarEstado() : void
+}
+
+class Nave {
+  - nombre : String
+  - bateria : Bateria
+  - bodega : Bodega
+  - base : Asteroide
+  - actual : Asteroide
+  - ruta : String
+  - entregado : int
+  --
+  + Nave(nombre : String, bateria : Bateria, bodega : Bodega, base : Asteroide)
+  + saltar(conexion : int) : boolean
+  + extraer() : boolean
+  + repostar() : boolean
+  + regresarPaso() : boolean
+  + getCosteRegreso() : int
+  + estaEnBase() : boolean
+  + getNombre() : String
+  + getActual() : Asteroide
+  + getBateria() : Bateria
+  + getBodega() : Bodega
+  + getRuta() : String
+  + getEntregado() : int
+  + toString() : String
+}
+
+class Bateria {
+  - capacidad : int
+  - energia : int
+  --
+  + Bateria(capacidad : int)
+  + consumir(cantidad : int) : boolean
+  + recargar(cantidad : int) : int
+  + getEspacioDisponible() : int
+  + getCapacidad() : int
+  + getEnergia() : int
+  + toString() : String
+}
+
+class Bodega {
+  - capacidad : int
+  - carga : int
+  --
+  + Bodega(capacidad : int)
+  + almacenar(cantidad : int) : boolean
+  + descargar() : int
+  + getEspacioDisponible() : int
+  + getCapacidad() : int
+  + getCarga() : int
+  + toString() : String
+}
+
+class Asteroide {
+  - id : String
+  - minimo : int
+  - maximo : int
+  - totalMineral : int
+  - azar : Random
+  - ultimaExtraccion : int
+  - combustible : int
+  - conexion1 : Asteroide
+  - conexion2 : Asteroide
+  - conexion3 : Asteroide
+  - conexion4 : Asteroide
+  --
+  + Asteroide(id : String, minimo : int, maximo : int, totalMineral : int, combustible : int)
+  + conectar(opcion : int, otro : Asteroide, opcionInversa : int) : void
+  + getConexion(opcion : int) : Asteroide
+  + getOpcionHacia(destino : Asteroide) : int
+  + intentarExtraccion() : int
+  + retirarCombustible(cantidad : int) : int
+  + getId() : String
+  + getMinimo() : int
+  + getMaximo() : int
+  + getTotalMineral() : int
+  + getMinimoExtraccion() : int
+  + getMaximoExtraccion() : int
+  + getUltimaExtraccion() : int
+  + getCombustible() : int
+  + toString() : String
+}
+
+class Espacio {
+  - base : Asteroide
+  - idUniverso : String
+  - nombre : String
+  - categoria : String
+  - numeroAsteroides : int
+  - profundidad : int
+  --
+  + Espacio(base : Asteroide, idUniverso : String, nombre : String, categoria : String, numeroAsteroides : int, profundidad : int)
+  + getBase() : Asteroide
+  + getIdUniverso() : String
+  + getNombre() : String
+  + getCategoria() : String
+  + getNumeroAsteroides() : int
+  + getProfundidad() : int
+  + toString() : String
+}
+
+class GeneradorEspacio {
+  + {static} generar(idUniverso : String) : Espacio
+  + {static} cargar(idUniverso : String) : Espacio
+  + {static} cargarDiminuto() : Espacio
+  + {static} cargarPequeno() : Espacio
+  + {static} cargarMediano() : Espacio
+  + {static} cargarGrande() : Espacio
+  + {static} cargarGigante() : Espacio
+  + {static} cargarAleatorio() : Espacio
+  + {static} listarUniversos() : String
+}
+
+Simulador1 *-- Nave
+Simulador1 *-- MotorExpedicion
+MotorExpedicion --> Nave
+Simulador1 ..> GeneradorEspacio
+GeneradorEspacio ..> Espacio
+Espacio --> Asteroide
+Nave *-- Bateria
+Nave *-- Bodega
+Nave --> Asteroide
+Asteroide --> Asteroide
+@enduml

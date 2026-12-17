@@ -1,0 +1,92 @@
+[
+  {
+    "id": "pareja1-01",
+    "file": "simulacion/Simulador1.java",
+    "method": "private int elegirAccion()",
+    "text": "TODO 01: Elegir una acción numérica a partir del estado de la nave y las rondas restantes, consultando los objetos sin modificarlos ni ejecutar acciones; se pueden crear los métodos privados necesarios.",
+    "optional": false,
+    "todo": "01",
+    "pair": 1
+  },
+  {
+    "id": "pareja2-01",
+    "file": "simulacion/Simulador2.java",
+    "method": "private int elegirAccion()",
+    "text": "TODO 01: Elegir una acción numérica a partir del estado de la nave y las rondas restantes, consultando los objetos sin modificarlos ni ejecutar acciones; se pueden crear los métodos privados necesarios.",
+    "optional": false,
+    "todo": "01",
+    "pair": 2
+  },
+  {
+    "id": "pareja3-01",
+    "file": "simulacion/Simulador3.java",
+    "method": "private int elegirAccion()",
+    "text": "TODO 01: Elegir una acción numérica a partir del estado de la nave y las rondas restantes, consultando los objetos sin modificarlos ni ejecutar acciones; se pueden crear los métodos privados necesarios.",
+    "optional": false,
+    "todo": "01",
+    "pair": 3
+  },
+  {
+    "id": "pareja4-01",
+    "file": "simulacion/Simulador4.java",
+    "method": "private int elegirAccion()",
+    "text": "TODO 01: Elegir una acción numérica a partir del estado de la nave y las rondas restantes, consultando los objetos sin modificarlos ni ejecutar acciones; se pueden crear los métodos privados necesarios.",
+    "optional": false,
+    "todo": "01",
+    "pair": 4
+  },
+  {
+    "id": "pareja5-01",
+    "file": "simulacion/Simulador5.java",
+    "method": "private int elegirAccion()",
+    "text": "TODO 01: Elegir una acción numérica a partir del estado de la nave y las rondas restantes, consultando los objetos sin modificarlos ni ejecutar acciones; se pueden crear los métodos privados necesarios.",
+    "optional": false,
+    "todo": "01",
+    "pair": 5
+  },
+  {
+    "id": "pareja6-01",
+    "file": "simulacion/Simulador6.java",
+    "method": "private int elegirAccion()",
+    "text": "TODO 01: Elegir una acción numérica a partir del estado de la nave y las rondas restantes, consultando los objetos sin modificarlos ni ejecutar acciones; se pueden crear los métodos privados necesarios.",
+    "optional": false,
+    "todo": "01",
+    "pair": 6
+  },
+  {
+    "id": "pareja7-01",
+    "file": "simulacion/Simulador7.java",
+    "method": "private int elegirAccion()",
+    "text": "TODO 01: Elegir una acción numérica a partir del estado de la nave y las rondas restantes, consultando los objetos sin modificarlos ni ejecutar acciones; se pueden crear los métodos privados necesarios.",
+    "optional": false,
+    "todo": "01",
+    "pair": 7
+  },
+  {
+    "id": "pareja8-01",
+    "file": "simulacion/Simulador8.java",
+    "method": "private int elegirAccion()",
+    "text": "TODO 01: Elegir una acción numérica a partir del estado de la nave y las rondas restantes, consultando los objetos sin modificarlos ni ejecutar acciones; se pueden crear los métodos privados necesarios.",
+    "optional": false,
+    "todo": "01",
+    "pair": 8
+  },
+  {
+    "id": "pareja9-01",
+    "file": "simulacion/Simulador9.java",
+    "method": "private int elegirAccion()",
+    "text": "TODO 01: Elegir una acción numérica a partir del estado de la nave y las rondas restantes, consultando los objetos sin modificarlos ni ejecutar acciones; se pueden crear los métodos privados necesarios.",
+    "optional": false,
+    "todo": "01",
+    "pair": 9
+  },
+  {
+    "id": "pareja10-01",
+    "file": "simulacion/Simulador10.java",
+    "method": "private int elegirAccion()",
+    "text": "TODO 01: Elegir una acción numérica a partir del estado de la nave y las rondas restantes, consultando los objetos sin modificarlos ni ejecutar acciones; se pueden crear los métodos privados necesarios.",
+    "optional": false,
+    "todo": "01",
+    "pair": 10
+  }
+]
